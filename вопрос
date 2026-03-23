@@ -1,0 +1,16 @@
+SELECT 
+    t1.id_pr_k, 
+    t1.name, 
+    t1.gr, 
+    t3.name AS status,    -- Берем слово из table_3
+    t2.name AS category  -- Берем слово из table_2
+FROM table_1 AS t1
+JOIN table_3 AS t3 ON t1.pres = t3.id_pr_3
+JOIN table_2 AS t2 ON t1.fk_podn = t2.id_pr;
+
+1)table_1 AS t1: мы даем таблицам короткие имена (псевдонимы),
+ чтобы код был короче.
+2)JOIN table_3 ON t1.pres = t3.id_pr_3: мы говорим серверу: «Найди в table_3 строку, где 
+ID совпадает с числом в столбце pres, и подставь данные оттуда».
+3)t3.name AS status: мы выбираем именно текстовый столбец name 
+из третьей таблицы и называем его status, чтобы не путаться.
