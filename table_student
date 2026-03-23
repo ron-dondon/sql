@@ -1,0 +1,44 @@
+CREATE TABLE table_2 (
+  id_pr INT NOT NULL IDENTITY (1,1),
+  name varchar (10),
+  CONSTRAINT pk_table_2 Primary key (id_pr)
+ );
+ 
+ CREATE TABLE table_3 (
+  id_pr_3 INT NOT NULL IDENTITY(1,1),
+  name varchar (10),
+  CONSTRAINT pk_table_3  Primary key (id_pr_3)
+  );
+ 
+ 
+ CREATE TABLE table_1 (
+  id_pr_k INT not null IDENTITY(1,1),
+  name varchar(15) not null,
+  gr varchar(10) not null,
+  pres bit,
+  fk_podn integer, 
+  CONSTRAINT pk_table_1 Primary key (id_pr_k),
+  foreign key (fk_podn) references table_2(id_pr)
+);
+ALTER TABLE table_1 
+ALTER COLUMN pres INT NOT NULL;
+
+ALTER TABLE table_1 
+ADD CONSTRAINT fk_table_1_table_3 
+FOREIGN KEY (pres) REFERENCES table_3(id_pr_3);
+INSERT INTO table_3 
+(name) VALUES 
+('ill'), ('on duty');
+
+INSERT INTO table_2
+(name) VALUES
+('IKR'),
+('IKAD');
+INSERT INTO table_1
+(name,gr,pres,fk_podn) VALUES
+('Fedr','FA251',2,1),
+('Ivar','RA251',1,2);
+
+SELECT * FROM table_1;
+SELECT * FROM table_2;
+SELECT * FROM table_3;
